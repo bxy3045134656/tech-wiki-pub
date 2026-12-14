@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>知识库 · Obsidian Lite</title>
+<!-- Obsidian 风格主题变量（暗色默认） -->
+<link rel="stylesheet" href="/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%237f6df2' d='M12 2 3 7v10l9 5 9-5V7z'/%3E%3C/svg%3E">
+<script type="module" src="/app.js"></script>
+</head>
+<body>
+<div id="app" class="app">
+  <!-- ══ 左侧栏 ══ -->
+  <aside id="sidebar" class="sidebar">
+    <header class="sidebar-header">
+      <button id="sidebar-toggle" class="icon-btn" title="折叠侧边栏 (Ctrl+Shift+L)" aria-label="折叠侧边栏">
+        <svg viewBox="0 0 24 24" class="svg-icon"><path d="M3 6h18M3 12h12M3 18h18"/></svg>
+      </button>
+      <div class="vault-title" id="vault-title">知识库</div>
+      <button id="btn-new-chatless" class="icon-btn" title="刷新索引" aria-label="刷新索引">
+        <svg viewBox="0 0 24 24" class="svg-icon"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg>
+      </button>
+    </header>
+
+    <div class="sidebar-actions">
+      <button class="action-row" id="btn-search">
+        <svg viewBox="0 0 24 24" class="svg-icon"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <span>搜索笔记</span><kbd>Ctrl K</kbd>
+      </button>
+      <button class="action-row" id="btn-graph">
+        <svg viewBox="0 0 24 24" class="svg-icon"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="7" r="2.5"/><circle cx="12" cy="18" r="2.5"/><path d="M8.2 7.2 15.8 8M7.3 8.3l3.6 7.5M16.6 9.3l-3.5 6.4"/></svg>
+        <span>关系图谱</span><kbd>Ctrl G</kbd>
+      </button>
+    </div>
+
+    <div class="sidebar-section-label">文件</div>
+    <nav id="file-tree" class="file-tree" aria-label="文件目录"></nav>
+
+    <footer class="sidebar-footer">
+      <button class="action-row" id="btn-theme">
+        <svg viewBox="0 0 24 24" class="svg-icon" id="theme-icon"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        <span id="theme-label">暗色模式</span>
+      </button>
+      <div class="sidebar-stats" id="sidebar-stats"></div>
+    </footer>
+  </aside>
+
+  <div id="sidebar-resizer" class="resizer" title="拖动调整宽度"></div>
+
+  <!-- ══ 中间主区 ══ -->
+  <main class="main" id="main">
+    <header class="topbar">
+      <div class="breadcrumbs" id="breadcrumbs">
+        <button id="sidebar-expand" class="icon-btn hidden" title="展开侧边栏" aria-label="展开侧边栏">
+          <svg viewBox="0 0 24 24" class="svg-icon"><path d="M3 6h18M3 12h12M3 18h18"/></svg>
+        </button>
+        <span class="crumb">知识库</span>
+      </div>
+      <div class="topbar-actions">
+        <button class="icon-btn" id="btn-quick-open" title="快速切换 (Ctrl+P)" aria-label="快速切换">
+          <svg viewBox="0 0 24 24" class="svg-icon"><path d="M13 2 4 14h6l-1 8 9-12h-6z"/></svg>
+        </button>
+        <button class="icon-btn" id="btn-right-toggle" title="折叠右侧栏" aria-label="折叠右侧栏">
+          <svg viewBox="0 0 24 24" class="svg-icon"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M15 4v16"/></svg>
+        </button>
+      </div>
+      <div class="reading-progress"><i id="reading-bar"></i></div>
+    </header>
+
+    <div class="view-scroll" id="view-scroll">
+      <article class="document" id="document">
+        <div class="empty-state">
+          <div class="empty-logo">
+            <svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2 3 7v10l9 5 9-5V7z" opacity=".9"/></svg>
+          </div>
+          <h1>开始探索</h1>
+          <p>从左侧目录选择一篇笔记，或按 <kbd>Ctrl</kbd>+<kbd>K</kbd> 搜索。</p>
+          <div class="empty-actions">
+            <button class="cta" data-action="graph">打开关系图谱</button>
+            <button class="cta ghost" data-action="search">搜索笔记</button>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <section class="graph-view hidden" id="graph-view">
+      <div class="graph-toolbar">
+        <input id="graph-filter" class="graph-filter" type="search" placeholder="过滤节点…">
+        <div class="graph-controls">
+          <button data-graph="restart" title="重新布局">重新布局</button>
+          <button data-graph="center" title="居中">居中</button>
+          <button data-graph="zoom-in" title="放大">＋</button>
+          <button data-graph="zoom-out" title="缩小">－</button>
+          <button data-graph="close" title="关闭图谱 (Esc)">关闭</button>
+        </div>
+        <div class="graph-legend" id="graph-legend"></div>
+      </div>
+      <div class="graph-canvas" id="graph-canvas"></div>
+      <div class="graph-tip" id="graph-tip"></div>
+      <div class="graph-status" id="graph-status"></div>
+    </section>
+  </main>
+
+  <div id="right-resizer" class="resizer" title="拖动调整宽度"></div>
+
+  <!-- ══ 右侧栏 ══ -->
+  <aside class="rightbar" id="rightbar">
+    <div class="rightbar-inner">
+      <section class="pane">
+        <div class="pane-header">
+          <span>大纲</span>
+          <button class="icon-btn small" id="btn-outline-toggle" title="折叠">−</button>
+        </div>
+        <nav class="outline" id="outline"><div class="pane-empty">当前笔记无标题</div></nav>
+      </section>
+      <section class="pane">
+        <div class="pane-header">
+          <span>反向链接</span>
+          <span class="pane-count" id="backlinks-count"></span>
+        </div>
+        <div class="backlinks" id="backlinks"><div class="pane-empty">没有反链</div></div>
+      </section>
+      <section class="pane" id="pane-meta">
+        <div class="pane-header"><span>属性</span></div>
+        <div class="meta" id="meta"></div>
+      </section>
+    </div>
+  </aside>
+</div>
+
+<!-- ══ 搜索 / 快速切换 弹层 ══ -->
+<div class="modal-backdrop hidden" id="modal-backdrop">
+  <div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="搜索">
+    <div class="modal-input-wrap">
+      <svg viewBox="0 0 24 24" class="svg-icon"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="modal-input" class="modal-input" type="text" placeholder="搜索笔记…" autocomplete="off" spellcheck="false">
+      <kbd>Esc</kbd>
+    </div>
+    <div class="modal-results" id="modal-results"></div>
+    <div class="modal-footer">
+      <span><kbd>↑</kbd><kbd>↓</kbd> 选择</span><span><kbd>Enter</kbd> 打开</span><span><kbd>Esc</kbd> 关闭</span>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<!-- 本地 d3（无 CDN），SRI 校验 -->
+<script src="/static/d3.v7.min.js" integrity="sha384-LxfWGZyh6PaLjBRPf7NWiEYs9Mn0UQ6ZmqbLLZhxlOBBNWF2a2K0Pfc5efkrNnhQ" crossorigin="anonymous"></script>
+</body>
+</html>
