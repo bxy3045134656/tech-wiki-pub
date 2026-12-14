@@ -196,8 +196,8 @@ UART2_M0 / 3_M1 / 4_M1 / 5_M1 / 7_M1 / 8_M0（1.8V，经 U17/U18 转换）/ 9_M1
 
 ## 来源
 
-- qoder/PROJECT-MEMORY.md（D--desk-REPLACED 项目记忆全集）
-- qoder/md/2026-11/2026-11-10_读取 D-desk-REPLACED避雷器在线检测项_bdb03ccf.md
+- qoder/PROJECT-MEMORY.md（D--desk-SurgeArresterIED 项目记忆全集）
+- qoder/md/2026-11/2026-11-10_读取 D-desk-SurgeArresterIED避雷器在线检测项_bdb03ccf.md
 - pcb-hardware/archive/qoder/md/2026-10/2026-10-29_连接嘉立创EDA 然后呢 看一下 485 第二路PCB 的_8e8fea66.md
 - pcb-hardware/archive/qoder/md/2026-10/2026-10-09_按照plan b 开干 我是不是得先给你选型核心板_65b4e8e3.md
 - pcb-hardware/archive/codex/2026-11/2026-11-20_我现在板子回来了 然后呢 进行了初步 电源测试都没问题 核心板出 1.8V 也有_01a1f829.md
